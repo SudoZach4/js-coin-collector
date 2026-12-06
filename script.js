@@ -4,7 +4,9 @@ const ctx = canvas.getContext("2d");
 const coin = { x: 200, y: 200, size: 20 };
 const player = { x: 50, y: 50, size: 30, speed: 3};
 const keys = {};
+const boostButton = document.querySelector("#speed-boost-btn");
 let score = 0
+let isBoostActive = false;
 
 
 
@@ -14,6 +16,21 @@ window.addEventListener("keydown", (event) => {
 window.addEventListener("keyup", (event) => {
   keys[event.key] = false;
 });
+
+boostButton.addEventListener("click", () => {
+    if (score >= 5 && !isBoostActive) {
+        score -= 5;
+        scoreText.textContent = "Score: " + score;
+        isBoostActive = true;
+        player.speed = 10;
+         setTimeout(() => {
+            player.speed = 3;
+            isBoostActive = false;
+         }, 3000);
+         boostButton.blur();
+    }
+ })
+
 
 function gameLoop() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
