@@ -1,11 +1,14 @@
-const canvas = document.querySelector("#game-canvas");
+const canvas = document.querySelector("#game-canvas")
 const scoreText = document.querySelector("#score-text")
+const highScoreText = document.querySelector("#high-score-text")
 const ctx = canvas.getContext("2d");
 const coin = { x: 200, y: 200, size: 20 };
 const player = { x: 50, y: 50, size: 30, speed: 3};
 const enemy = { x: 300, y: 150, size: 30, speedX: 3, speedY: 3 };
 const keys = {};
 const boostButton = document.querySelector("#speed-boost-btn");
+let highScore = Number(localStorage.getItem("coinHighScore") || 0)
+highScoreText.textContent = "High Score: " + highScore
 let score = 0
 let isBoostActive = false;
 
@@ -85,6 +88,11 @@ function gameLoop() {
 ) {
     score += 1;
     scoreText.textContent = "Score: " + score;
+    if (score > highScore) {
+        highScore = score;
+        highScoreText.textContent = "High Score: " + highScore;
+        localStorage.setItem("coinHighScore", highScore)
+    }
     coin.x = Math.floor(Math.random() * 450);
     coin.y = Math.floor(Math.random() * 350);
 
