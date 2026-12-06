@@ -1,25 +1,18 @@
 const canvas = document.querySelector("#game-canvas");
 const scoreText = document.querySelector("#score-text")
-let score = 0
 const ctx = canvas.getContext("2d");
 const coin = { x: 200, y: 200, size: 20 };
-const player = { x: 50, y: 50, size: 30, speed: 5 };
+const player = { x: 50, y: 50, size: 30, speed: 3};
+const keys = {};
+let score = 0
 
 
 
 window.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowRight") {
-    player.x += player.speed;
-  }
-   if (event.key === "ArrowLeft") {
-    player.x -= player.speed;
-  }
-  if (event.key === "ArrowDown") {
-    player.y += player.speed;
-  }
-  if (event.key === "ArrowUp") {
-    player.y -= player.speed;
-  }
+  keys[event.key] = true;
+});
+window.addEventListener("keyup", (event) => {
+  keys[event.key] = false;
 });
 
 function gameLoop() {
@@ -27,8 +20,28 @@ function gameLoop() {
     ctx.fillStyle = "gold";
     ctx.fillRect(coin.x, coin.y, coin.size, coin.size);
     ctx.fillStyle = "blue";
-
     ctx.fillRect(player.x, player.y, player.size, player.size);
+    if (
+        keys["ArrowRight"]
+    ) {
+         player.x += player.speed;
+    }
+    if (
+        keys["ArrowLeft"] 
+    ) {
+        player.x -= player.speed;
+    }
+      if (
+        keys["ArrowDown"]
+    ) {
+         player.y += player.speed;
+    }
+    if (
+        keys["ArrowUp"]
+    ) {
+        player.y -= player.speed;
+    }  
+
     if (
   player.x < coin.x + coin.size &&
   player.x + player.size > coin.x &&
