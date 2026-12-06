@@ -3,6 +3,7 @@ const scoreText = document.querySelector("#score-text")
 const ctx = canvas.getContext("2d");
 const coin = { x: 200, y: 200, size: 20 };
 const player = { x: 50, y: 50, size: 30, speed: 3};
+const enemy = { x: 300, y: 150, size: 30, speedX: 3, speedY: 3 };
 const keys = {};
 const boostButton = document.querySelector("#speed-boost-btn");
 let score = 0
@@ -38,6 +39,11 @@ function gameLoop() {
     ctx.fillRect(coin.x, coin.y, coin.size, coin.size);
     ctx.fillStyle = "blue";
     ctx.fillRect(player.x, player.y, player.size, player.size);
+    ctx.fillStyle = "red";
+    ctx.fillRect(enemy.x, enemy.y, enemy.size, enemy.size);
+    enemy.x += enemy.speedX;
+    enemy.y += enemy.speedY;
+
     if (
         keys["ArrowRight"]
     ) {
@@ -58,6 +64,18 @@ function gameLoop() {
     ) {
         player.y -= player.speed;
     }  
+    if (player.x < 0) player.x = 0;
+    if (player.x + player.size > canvas.width) player.x = canvas.width - player.size;
+    if (player.y < 0) player.y = 0;
+    if (player.y + player.size > canvas.height) player.y = canvas.height - player.size;
+    if (enemy.x <= 0 || enemy.x + enemy.size >= canvas.width) {
+        enemy.speedX *= -1
+    }
+    if (enemy.y <= 0 || enemy.y + enemy.size >= canvas.height){
+        enemy.speedY *= -1
+    }
+
+
 
     if (
   player.x < coin.x + coin.size &&
@@ -69,6 +87,20 @@ function gameLoop() {
     scoreText.textContent = "Score: " + score;
     coin.x = Math.floor(Math.random() * 450);
     coin.y = Math.floor(Math.random() * 350);
+
+}
+if (
+  player.x < enemy.x + enemy.size &&
+  player.x + player.size > enemy.x &&
+  player.y < enemy.y + enemy.size &&
+  player.y + player.size > enemy.y
+) {
+    alert("Game Over! Final Score: " + score);    
+    score = 0;
+    scoreText.textContent ="Score: " + score;
+    for (let k in keys) keys[k] = false;
+    player.x = 50; player.y = 50;
+    enemy.x = 300; enemy.y = 150;
 
 }
     requestAnimationFrame(gameLoop);
